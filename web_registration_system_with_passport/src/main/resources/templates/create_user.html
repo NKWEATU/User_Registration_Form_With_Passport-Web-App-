@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8" />
+    <title>Simple User Registration System</title>
+    <link
+            href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/css/bootstrap.min.css"
+            rel="stylesheet"
+            integrity="sha384-EVSTQN3/azprG1Anm3QDgpJLIm9Nao0Yz1ztcQTwFspd3yD65VohhpuuCOmLASjC"
+            crossorigin="anonymous"
+    />
+    <style>
+        /* Optional: add padding so file input does not overlap text fields */
+        .form-fields {
+            padding-right: 180px; /* width similar to passport image container */
+        }
+
+        /* Label container with fixed square size and border */
+        #passportLabel {
+            cursor: pointer;
+            display: inline-block;
+            width: 150px;
+            height: 150px;
+            border: 2px dashed #ccc;
+            border-radius: 6px;
+            position: relative;
+            text-align: center;
+            vertical-align: middle;
+            padding-top: 35px; /* push label text down */
+            color: #888;
+            font-weight: 600;
+            user-select: none;
+        }
+
+        /* Image inside the label fills it */
+        #previewImage {
+            max-width: 100%;
+            max-height: 100%;
+            border-radius: 6px;
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            margin: auto;
+            display: none;
+            object-fit: cover;
+        }
+    </style>
+</head>
+<body>
+
+<nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+    <div class="container-fluid justify-content-center">
+        <a class="navbar-brand" href="#">Simple User Registration System</a>
+    </div>
+</nav>
+
+<br /><br />
+
+<div class="container col-md-8 offset-md-2">
+    <div class="card">
+        <div class="card-header">
+            <h2 class="text-center">Create New User Info</h2>
+        </div>
+        <div class="card-body position-relative">
+
+            <!-- Form wrapping all fields -->
+            <form
+                    method="post"
+                    th:action="@{/users}"
+                    th:object="${user}"
+                    enctype="multipart/form-data"
+                    class="position-relative"
+                    novalidate
+            >
+
+                <!-- Passport Image File Input positioned top-right -->
+                <div class="position-absolute top-0 end-0 p-3 text-center" style="width: 180px; z-index: 1;">
+
+                    <!-- Label with square border and preview image -->
+                    <label for="passportImage" id="passportLabel">
+                        Passport Image
+                        <img
+                                id="previewImage"
+                                src="#"
+                                alt="Passport Preview"
+                        />
+                    </label>
+
+                    <!-- Hidden file input -->
+                    <input
+                            type="file"
+                            id="passportImage"
+                            name="passportImage"
+                            accept="image/*"
+                            class="form-control"
+                            th:field="*{passportImage}"
+                            style="opacity: 0; position: absolute; top: 40px; left: 0; width: 150px; height: 150px; cursor: pointer;"
+                    />
+
+                    <!-- Button right below the label -->
+                    <button type="button" id="selectImageBtn" class="btn btn-sm btn-secondary mt-3">Select Image</button>
+
+                    <p th:if="${#fields.hasErrors('passportImage')}" class="text-danger small mt-1" th:errors="*{passportImage}"></p>
+                </div>
+
+                <!-- Text inputs with right padding to avoid overlap -->
+                <div class="form-fields">
+                    <div class="mb-3">
+                        <label for="firstName" class="form-label">First Name</label>
+                        <input
+                                type="text"
+                                id="firstName"
+                                name="firstName"
+                                placeholder="Enter First Name"
+                                class="form-control"
+                                th:field="*{firstName}"
+                        />
+                        <p th:if="${#fields.hasErrors('firstName')}" class="text-danger" th:errors="*{firstName}"></p>
+                    </div>
+
+                    <div class="mb-3">
+                        <label for="lastName" class="form-label">Last Name</label>
+                        <input
+                                type="text"
+                                id="lastName"
+                                name="lastName"
+                                placeholder="Enter Last Name"
+                                class="form-control"
+                                th:field="*{lastName}"
+                        />
+                        <p th:if="${#fields.hasErrors('lastName')}" class="text-danger" th:errors="*{lastName}"></p>
+                    </div>
+
+                    <div class="mb-3">
+                        <label for="phoneNumber" class="form-label">Phone Number</label>
+                        <input
+                                type="text"
+                                id="phoneNumber"
+                                name="phoneNumber"
+                                placeholder="Enter Phone Number"
+                                class="form-control"
+                                th:field="*{phoneNumber}"
+                        />
+                        <p th:if="${#fields.hasErrors('phoneNumber')}" class="text-danger" th:errors="*{phoneNumber}"></p>
+                    </div>
+
+                    <div class="mb-3">
+                        <label for="email" class="form-label">Email Address</label>
+                        <input
+                                type="email"
+                                id="email"
+                                name="email"
+                                placeholder="Enter Email Address"
+                                class="form-control"
+                                th:field="*{email}"
+                        />
+                        <p th:if="${#fields.hasErrors('email')}" class="text-danger" th:errors="*{email}"></p>
+                    </div>
+
+                    <button type="submit" class="btn btn-primary">Submit</button>
+                </div>
+            </form>
+
+            <!-- Success message below the form -->
+            <div th:if="${message}" class="alert alert-success mt-3" role="alert">
+                <p th:text="${message}"></p>
+            </div>
+
+        </div>
+    </div>
+</div>
+
+<!-- Include your external JS file -->
+<script th:src="@{/script.js}"></script>
+
+</body>
+</html>
