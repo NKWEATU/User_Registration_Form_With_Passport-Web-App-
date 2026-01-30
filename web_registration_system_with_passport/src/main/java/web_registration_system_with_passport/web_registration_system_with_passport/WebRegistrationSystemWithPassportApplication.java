@@ -4,7 +4,8 @@ import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;
 
 @SpringBootApplication
-public class WebRegistrationSystemWithPassportApplication {
+public class
+WebRegistrationSystemWithPassportApplication {
 
 	public static void main(String[] args) {
 		SpringApplication.run(WebRegistrationSystemWithPassportApplication.class, args);

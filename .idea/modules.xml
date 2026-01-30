@@ -2,7 +2,7 @@
 <project version="4">
   <component name="ProjectModuleManager">
     <modules>
-      <module fileurl="file://$PROJECT_DIR$/.idea/web_registration_system_with_passport.iml" filepath="$PROJECT_DIR$/.idea/web_registration_system_with_passport.iml" />
+      <module fileurl="file://$PROJECT_DIR$/web_registration_system_with_passport/web_registration_system_with_passport.iml" filepath="$PROJECT_DIR$/web_registration_system_with_passport/web_registration_system_with_passport.iml" />
     </modules>
   </component>
 </project>

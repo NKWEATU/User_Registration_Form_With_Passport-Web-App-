@@ -1,5 +1,6 @@
 package web_registration_system_with_passport.web_registration_system_with_passport.dto;
 
+import jakarta.persistence.Entity;
 import jakarta.validation.constraints.Email;
 import jakarta.validation.constraints.NotEmpty;
 import lombok.AllArgsConstructor;
